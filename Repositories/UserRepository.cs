@@ -58,8 +58,7 @@ public class UserRepository(MainContext context) : IUserRepository
             throw new KeyNotFoundException("User not found");
         }
 
-        existingUser.Name = user.Name;
-        existingUser.UpdatedAt = DateTime.UtcNow;
+        existingUser.Update(user.Name);
 
         _context.Users.Update(existingUser);
         await _context.SaveChangesAsync();
@@ -76,8 +75,7 @@ public class UserRepository(MainContext context) : IUserRepository
             throw new KeyNotFoundException("User not found");
         }
 
-        existingUser.DeletedAt = DateTime.UtcNow;
-        existingUser.UpdatedAt = existingUser.DeletedAt.Value;
+        existingUser.Delete();
 
         _context.Users.Update(existingUser);
         await _context.SaveChangesAsync();

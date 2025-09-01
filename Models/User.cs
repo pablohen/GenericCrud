@@ -25,4 +25,15 @@ public class User
 
     [JsonPropertyName("deleted_at")]
     public DateTime? DeletedAt { get; set; }
+
+    public void Delete()
+    {
+        DeletedAt = DateTime.UtcNow;
+    }
+
+    public void Update(string name)
+    {
+        Name = name;
+        UpdatedAt = DateTime.UtcNow;
+    }
 }
